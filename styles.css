@@ -21,6 +21,10 @@
   --line:#ece6d8;
   --shadow:0 14px 28px rgba(31,59,53,.08), 0 2px 6px rgba(31,59,53,.06);
 
+  --terracotta:#c76844;
+  --terracotta-700:#b25e3e;
+  --terracotta-tint:#fbe6d9;
+
   --ring:0 0 0 3px rgba(60,122,109,.22);
 }
 
@@ -117,7 +121,7 @@ button,input,select,textarea{ font:inherit; }
   box-shadow:0 2px 8px rgba(0,0,0,.12);
 }
 .logo .brand-accent{
-  color:var(--ink);
+  color:var(--terracotta);
   font-weight:800;
    font-size:2rem;
 
@@ -301,8 +305,8 @@ button,input,select,textarea{ font:inherit; }
   width:fit-content;
   padding:7px 16px;
   border-radius:999px;
-  background:#e4ece8;
-  color:var(--green);
+  background:var(--terracotta-tint);
+  color:var(--terracotta);
   font-family:"Manrope", "Inter", sans-serif;
   font-size:0.8rem;
   font-weight:700;
@@ -1043,7 +1047,7 @@ button,input,select,textarea{ font:inherit; }
   border:1px solid rgba(0,0,0,.08);
 }
 .site-footer .logo .brand-accent{
-  color:var(--cream);     /* cream Aggie's */
+  color:#e8956b;     /* terracotta, lightened for contrast on dark footer */
 }
 .site-footer .logo span{
   color:var(--cream);
@@ -1251,8 +1255,8 @@ input:focus,textarea:focus{
   margin-bottom:12px;
   padding:6px 14px;
   border-radius:999px;
-  background:#e4ece8;
-  color:var(--green);
+  background:var(--terracotta-tint);
+  color:var(--terracotta);
   font-weight:800;
   font-size:0.78rem;
   letter-spacing:0.06em;
