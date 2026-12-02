@@ -1267,7 +1267,7 @@ input:focus,textarea:focus{
 
 /* Facts row, reusing the homepage's fact-circle look */
 .project-facts-section {
-  padding:8px 0 60px;
+  padding:4px 0 28px;
 }
 .project-facts {
   display:flex;
