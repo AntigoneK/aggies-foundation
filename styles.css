@@ -204,13 +204,13 @@ button,input,select,textarea{ font:inherit; }
   justify-content:center;
   padding:10px 16px;
   border-radius:14px;
-  background:var(--green);
+  background:var(--terracotta);
   color:#fff;
   font-weight:800;
   border:1px solid rgba(0,0,0,.05);
-  box-shadow:0 3px 10px rgba(60,122,109,.22);
+  box-shadow:0 3px 10px rgba(199,104,68,.22);
 }
-.pill-donate:hover{ background:#336a5f; }
+.pill-donate:hover{ background:var(--terracotta-700); }
 
 .hamburger{
   display:none;
@@ -259,17 +259,22 @@ button,input,select,textarea{ font:inherit; }
   border-color:transparent;
 }
 .btn.contrast:hover{ background:#336a5f; }
-.btn.light{ background:#fff; border-color:transparent; }
+.btn.light{ background:#fff; border-color:transparent; color:var(--terracotta); }
+
+/* The actual "Donate on GoFundMe" buttons get the terracotta donate accent,
+   while other .btn.contrast links (like "See campaign details") stay sage. */
+.btn.contrast.fw-donate-link{ background:var(--terracotta); }
+.btn.contrast.fw-donate-link:hover{ background:var(--terracotta-700); }
 
 .btn.hero-donate{
-  background:var(--green);
+  background:var(--terracotta);
   color:#fff;
   border:1px solid rgba(0,0,0,.05);
   padding:12px 20px;
   font-weight:800;
-  box-shadow:0 6px 16px rgba(60,122,109,.22);
+  box-shadow:0 6px 16px rgba(199,104,68,.22);
 }
-.btn.hero-donate:hover{ background:#336a5f; }
+.btn.hero-donate:hover{ background:var(--terracotta-700); }
 
 .btn.hero-impact{
   background:#fff;
