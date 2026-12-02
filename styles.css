@@ -18,9 +18,6 @@
   --paper:#ffffff;
   --soft:#f5f1e8;
 
-  --terracotta:#c76844;
-  --terracotta-700:#b25e3e;
-
   --line:#ece6d8;
   --shadow:0 14px 28px rgba(31,59,53,.08), 0 2px 6px rgba(31,59,53,.06);
 
@@ -203,13 +200,13 @@ button,input,select,textarea{ font:inherit; }
   justify-content:center;
   padding:10px 16px;
   border-radius:14px;
-  background:var(--terracotta);
+  background:var(--green);
   color:#fff;
   font-weight:800;
   border:1px solid rgba(0,0,0,.05);
-  box-shadow:0 3px 10px rgba(199,104,68,.22);
+  box-shadow:0 3px 10px rgba(60,122,109,.22);
 }
-.pill-donate:hover{ background:var(--terracotta-700); }
+.pill-donate:hover{ background:#336a5f; }
 
 .hamburger{
   display:none;
@@ -253,27 +250,27 @@ button,input,select,textarea{ font:inherit; }
   font-size:.92rem;
 }
 .btn.contrast{
-  background:var(--terracotta);
+  background:var(--green);
   color:#fff;
   border-color:transparent;
 }
-.btn.contrast:hover{ background:var(--terracotta-700); }
+.btn.contrast:hover{ background:#336a5f; }
 .btn.light{ background:#fff; border-color:transparent; }
 
 .btn.hero-donate{
-  background:var(--terracotta);
+  background:var(--green);
   color:#fff;
   border:1px solid rgba(0,0,0,.05);
   padding:12px 20px;
   font-weight:800;
-  box-shadow:0 6px 16px rgba(199,104,68,.22);
+  box-shadow:0 6px 16px rgba(60,122,109,.22);
 }
-.btn.hero-donate:hover{ background:var(--terracotta-700); }
+.btn.hero-donate:hover{ background:#336a5f; }
 
 .btn.hero-impact{
-  background:#e4ece8;
+  background:#fff;
   color:var(--ink);
-  border:1.5px solid var(--green);
+  border:1px solid var(--line);
   padding:10px 18px;
   font-weight:700;
 }
@@ -583,10 +580,10 @@ button,input,select,textarea{ font:inherit; }
   border-radius:50%;
 }
 .home-campaign-status.open{
-  background:#fff0e7;
-  color:var(--terracotta);
+  background:#e4ece8;
+  color:var(--green);
 }
-.home-campaign-status.open::before{ background:var(--terracotta); }
+.home-campaign-status.open::before{ background:var(--green); }
 .home-campaign-status.upcoming{
   background:#eef3f0;
   color:var(--green);
@@ -987,7 +984,7 @@ button,input,select,textarea{ font:inherit; }
    ========================================================= */
 
 .cta{
-  background:var(--terracotta);
+  background:var(--green);
   color:#fff;
   margin:34px 0 0;
 }
@@ -1117,7 +1114,7 @@ input:focus,textarea:focus{
 .newsletter-status{
   margin:10px 0 0;
   font-size:0.85rem;
-  color:#ffbd59;
+  color:#9fd4bf;
   min-height:1.2em;
 }
 
@@ -1254,8 +1251,8 @@ input:focus,textarea:focus{
   margin-bottom:12px;
   padding:6px 14px;
   border-radius:999px;
-  background:#ffbd59;
-  color:var(--ink);
+  background:#e4ece8;
+  color:var(--green);
   font-weight:800;
   font-size:0.78rem;
   letter-spacing:0.06em;
@@ -1271,7 +1268,7 @@ input:focus,textarea:focus{
   letter-spacing:-0.01em;
 }
 .project-hero-overlay h1 .hl {
-  color:#ffbd59;
+  color:#9fd4bf;
 }
 @media (max-width:640px) {
   .project-photo-hero { height:340px; }
@@ -1340,7 +1337,7 @@ input:focus,textarea:focus{
 }
 .project-gallery-arrow {
   border:none;
-  background:var(--terracotta);
+  background:var(--green);
   color:#fff;
   width:52px;
   height:52px;
@@ -1350,11 +1347,11 @@ input:focus,textarea:focus{
   justify-content:center;
   cursor:pointer;
   font-size:1.4rem;
-  box-shadow:0 6px 16px rgba(199,104,68,.22);
+  box-shadow:0 6px 16px rgba(60,122,109,.22);
   flex-shrink:0;
 }
 .project-gallery-arrow:hover {
-  background:var(--terracotta-700);
+  background:#336a5f;
 }
 .project-gallery-counter {
   text-align:center;
