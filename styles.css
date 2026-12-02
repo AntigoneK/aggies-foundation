@@ -120,7 +120,7 @@ button,input,select,textarea{ font:inherit; }
   box-shadow:0 2px 8px rgba(0,0,0,.12);
 }
 .logo .brand-accent{
-  color:#ffbd59;
+  color:var(--ink);
   font-weight:800;
    font-size:2rem;
 
@@ -299,6 +299,18 @@ button,input,select,textarea{ font:inherit; }
 }
 
 /* LEFT: text + circles */
+.hero-kicker{
+  display:inline-flex;
+  width:fit-content;
+  padding:7px 16px;
+  border-radius:999px;
+  background:#e4ece8;
+  color:var(--green);
+  font-family:"Manrope", "Inter", sans-serif;
+  font-size:0.8rem;
+  font-weight:700;
+  margin-bottom:14px;
+}
 .hero-left h1{
   font-size:3.1rem;
   line-height:1.05;
@@ -381,9 +393,8 @@ button,input,select,textarea{ font:inherit; }
   max-height:520px;
   height:100%;
   object-fit:cover;
-  border-radius:18px;
-  border:1px solid var(--line);
-  box-shadow:0 10px 24px rgba(16,24,40,.08);
+  border-radius:22px;
+  box-shadow:0 20px 40px rgba(31,59,53,.12);
 }
 /*.hero-right::before{
   content:"";
