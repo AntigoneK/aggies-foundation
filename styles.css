@@ -304,25 +304,25 @@ button,input,select,textarea{ font:inherit; }
   align-items:center;
 }
 
-/* LEFT: text + circles */
-.hero-kicker{
-  display:inline-flex;
-  width:fit-content;
-  padding:7px 16px;
-  border-radius:999px;
-  background:var(--terracotta-tint);
-  color:var(--terracotta);
-  font-family:"Manrope", "Inter", sans-serif;
-  font-size:0.8rem;
-  font-weight:700;
-  margin-bottom:14px;
-}
+/* LEFT: text + collage */
 .hero-left h1{
   font-size:3.1rem;
   line-height:1.05;
   letter-spacing:-0.01em;
   margin:0 0 10px;
   color:var(--ink);
+}
+.hl-swirl{
+  position:relative;
+  display:inline-block;
+  color:var(--terracotta);
+}
+.hl-swirl-mark{
+  position:absolute;
+  left:0;
+  bottom:-10px;
+  width:96%;
+  height:auto;
 }
 .hero-left .sub{
   margin:0 0 18px;
@@ -347,17 +347,15 @@ button,input,select,textarea{ font:inherit; }
   gap:16px;
 }
 
-/* Circles in one row below the buttons */
-.hero-actions .facts{
-  display:flex;
-  gap:20px;
-  align-items:center;
-  padding:0;
+/* Quiet fact line below the buttons, homepage hero only */
+.hero-fact-line{
   margin:0;
+  font-size:0.95rem;
+  letter-spacing:0.01em;
+  color:var(--muted);
 }
 
-
-/* Fact cards */
+/* Fact cards (reused on project pages) */
 .fact{ list-style:none; }
 
 .fact-circle{
@@ -390,17 +388,69 @@ button,input,select,textarea{ font:inherit; }
   word-break:break-word;
 }
 
-/* RIGHT: hero image with left fade */
+/* RIGHT: hero photo collage, homepage only */
 .hero-right{
   position:relative;
 }
-.hero-right img{
-  width:100%;
-  max-height:520px;
-  height:100%;
+.hero-collage{
+  height:560px;
+}
+.hero-collage-photo{
+  position:absolute;
   object-fit:cover;
-  border-radius:22px;
-  box-shadow:0 20px 40px rgba(31,59,53,.12);
+  border:8px solid var(--paper);
+  border-radius:4px;
+  box-sizing:border-box;
+}
+.hero-collage-photo-a{
+  top:12px;
+  right:10px;
+  width:380px;
+  height:400px;
+  box-shadow:0 22px 40px rgba(31,59,53,.16);
+  transform:rotate(-2.5deg);
+  z-index:1;
+}
+.hero-collage-photo-b{
+  bottom:6px;
+  left:0;
+  width:230px;
+  height:180px;
+  box-shadow:0 18px 32px rgba(31,59,53,.18);
+  transform:rotate(3deg);
+  z-index:2;
+}
+.hero-collage-tape{
+  position:absolute;
+  opacity:0.85;
+  box-shadow:0 2px 4px rgba(31,59,53,.08);
+}
+.hero-collage-tape-a{
+  top:-6px;
+  right:140px;
+  width:84px;
+  height:30px;
+  background:var(--terracotta-tint);
+  transform:rotate(-4deg);
+  z-index:2;
+}
+.hero-collage-tape-b{
+  bottom:178px;
+  left:26px;
+  width:72px;
+  height:26px;
+  background:#e4ece8;
+  transform:rotate(5deg);
+  z-index:3;
+}
+.hero-collage-caption{
+  position:absolute;
+  bottom:-28px;
+  left:4px;
+  font-size:0.82rem;
+  font-style:italic;
+  color:var(--muted);
+  transform:rotate(-1deg);
 }
 /*.hero-right::before{
   content:"";
@@ -428,8 +478,7 @@ button,input,select,textarea{ font:inherit; }
     margin-top:28px;
   }
 
-  /* Center the headline, buttons, and fact circles when the
-     photo drops below this section */
+  /* Center the headline and buttons when the photo collage drops below */
   .hero-left{
     text-align:center;
   }
@@ -440,16 +489,91 @@ button,input,select,textarea{ font:inherit; }
     justify-content:center;
     flex-wrap:wrap;
   }
-  .hero-actions .facts{
-    justify-content:center;
-    flex-wrap:wrap;
+  .hl-swirl-mark{ left:50%; transform:translateX(-50%); }
+
+  .hero-collage-caption{
+    text-align:center;
+    transform:none;
   }
 }
 
-/* Fact cards wrap tighter on very small screens */
+/* Tablet-width hero: collage shrinks and centers as an explicit-size box
+   (a grid item sized only by absolutely-positioned children needs an
+   explicit width here, since auto width + auto margins would collapse it) */
+@media (max-width:900px) and (min-width:521px){
+  .hero-collage{
+    width:420px;
+    height:420px;
+    justify-self:center;
+  }
+  .hero-collage-photo-a{
+    top:10px;
+    right:6px;
+    width:300px;
+    height:320px;
+  }
+  .hero-collage-photo-b{
+    bottom:4px;
+    left:0;
+    width:180px;
+    height:150px;
+  }
+  .hero-collage-tape-a{
+    top:-4px;
+    right:108px;
+    width:70px;
+    height:26px;
+  }
+  .hero-collage-tape-b{
+    bottom:148px;
+    left:20px;
+    width:60px;
+    height:22px;
+  }
+  .hero-collage-caption{
+    bottom:-26px;
+    left:0;
+    right:0;
+  }
+}
+
+/* Small phones: collage fills the column width, photos scale with it */
 @media (max-width:520px){
   .fact-circle{ padding:12px 14px; }
-  .hero-actions .facts{ gap:10px; }
+
+  .hero-collage{
+    width:100%;
+    height:300px;
+  }
+  .hero-collage-photo-a{
+    top:8px;
+    right:4px;
+    width:72%;
+    max-width:260px;
+    height:220px;
+  }
+  .hero-collage-photo-b{
+    bottom:4px;
+    left:0;
+    width:44%;
+    max-width:150px;
+    height:98px;
+  }
+  .hero-collage-tape-a{
+    top:-4px;
+    right:30%;
+    width:56px;
+    height:20px;
+  }
+  .hero-collage-tape-b{
+    bottom:96px;
+    left:14px;
+    width:48px;
+    height:18px;
+  }
+  .hero-collage-caption{
+    bottom:-24px;
+  }
 }
 
 /* STORY + IMPACT TILES (below hero) */
