@@ -38,6 +38,23 @@ def parse_amount(text):
     return float(text)
 
 
+def extract_from_rendered_text(html):
+    """GoFundMe server-renders the stat line directly into the page, e.g.
+    "<span>€1,356</span> raised <span>of</span> €4.9K". This is the most
+    reliable source since it's exactly what visitors see."""
+    match = re.search(
+        r"€\s*([\d.,]+K?)\s*</span>.*?raised.*?€\s*([\d.,]+K?)\s*</span>",
+        html,
+        re.DOTALL,
+    )
+    if not match:
+        return None
+    try:
+        return parse_amount(match.group(1)), parse_amount(match.group(2))
+    except ValueError:
+        return None
+
+
 def extract_from_embedded_json(html):
     """GoFundMe (a Next.js site) embeds its page data as JSON in a
     <script id="__NEXT_DATA__"> tag. Walk it looking for the raised/goal
@@ -110,7 +127,11 @@ def main():
     response.raise_for_status()
     html = response.text
 
-    result = extract_from_embedded_json(html) or extract_from_meta_description(html)
+    result = (
+        extract_from_rendered_text(html)
+        or extract_from_embedded_json(html)
+        or extract_from_meta_description(html)
+    )
     if result is None:
         if "--debug" in sys.argv:
             print(f"DEBUG: status={response.status_code}", file=sys.stderr)
