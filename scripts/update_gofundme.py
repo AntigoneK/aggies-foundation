@@ -112,6 +112,15 @@ def main():
 
     result = extract_from_embedded_json(html) or extract_from_meta_description(html)
     if result is None:
+        if "--debug" in sys.argv:
+            print(f"DEBUG: status={response.status_code}", file=sys.stderr)
+            print(f"DEBUG: html length={len(html)}", file=sys.stderr)
+            print(f"DEBUG: has __NEXT_DATA__={'__NEXT_DATA__' in html}", file=sys.stderr)
+            print(f"DEBUG: has og:description={'og:description' in html}", file=sys.stderr)
+            idx = html.lower().find("raised")
+            print(f"DEBUG: first 'raised' context: {html[max(0,idx-150):idx+150]!r}", file=sys.stderr)
+            idx2 = html.lower().find("goal")
+            print(f"DEBUG: first 'goal' context: {html[max(0,idx2-150):idx2+150]!r}", file=sys.stderr)
         print(
             "Could not find the raised/goal amounts on the GoFundMe page. "
             "The page layout may have changed.",
