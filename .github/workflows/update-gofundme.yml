@@ -22,7 +22,7 @@ jobs:
         run: pip install requests
 
       - name: Fetch and update GoFundMe progress
-        run: python scripts/update_gofundme.py --debug
+        run: python scripts/update_gofundme.py
 
       - name: Commit and push if changed
         run: |
