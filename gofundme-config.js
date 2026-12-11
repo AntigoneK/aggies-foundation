@@ -20,5 +20,5 @@ const GOFUNDME_CAMPAIGN = {
   gofundmeUrl: "https://www.gofundme.com/f/give-a-child-a-future-qrhcg",
   launchDate: "2026-12-01T00:00:00",      // when donations open
   goal: 4900,                             // total fundraising goal, in euros
-  raised: 1758                            // amount raised so far, in euros
+  raised: 1807                            // amount raised so far, in euros
 };
